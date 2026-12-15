@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.canvas{width:1640px;height:624px}
+/* Facebook crops the cover differently on phone vs desktop; keep key content in the middle safe zone */
+.safe{position:absolute;left:250px;right:250px;top:70px;bottom:70px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:104px}
+.sub{font-size:34px;margin-top:26px}
+.subjects{display:flex;gap:14px;margin-top:30px;font-size:27px}
+.band{position:absolute;right:0;top:0;bottom:0;width:180px;background:var(--ink)}
+.band2{position:absolute;left:0;top:0;bottom:0;width:180px;background:var(--sun)}
+.eq{position:absolute;font-size:46px}
+</style></head><body><div class="canvas">
+<div class="band2"></div><div class="band"></div>
+<div class="eq hand" style="right:290px;top:70px;transform:rotate(5deg)">2H₂ + O₂ → 2H₂O</div>
+<div class="eq hand" style="right:300px;bottom:80px;transform:rotate(-4deg)">F = ma</div>
+<div class="safe">
+<h1>Canal Fulton <span class="hl">STEM</span> Tutoring</h1>
+<p class="sub">Help for all ages from a top Stark State STEM student.</p>
+<div class="subjects"><span class="chip">Chemistry</span><span class="chip">Physics</span><span class="chip">Physical Science</span><span class="chip">Math → Algebra 2</span></div>
+</div></div></body></html>

@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap');
+:root{--ink:#14213d;--paper:#fbf7ee;--sun:#ffc53d;--brick:#d9480f;--grid:rgba(20,33,61,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+.canvas{position:relative;overflow:hidden;background:var(--paper);
+ background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px);background-size:54px 54px}
+h1,.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.92}
+.hand{font-family:'Caveat',cursive;font-weight:600;color:var(--brick)}
+.hl{background:linear-gradient(transparent 58%,var(--sun) 58%,var(--sun) 92%,transparent 92%);padding:0 .08em}
+.chip{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:.28em .8em;font-weight:700;background:var(--paper)}
