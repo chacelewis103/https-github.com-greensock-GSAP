@@ -216,7 +216,7 @@ form.addEventListener('submit', async e => {
                                    body:new URLSearchParams(new FormData(form)).toString() });
     if (!res.ok) throw new Error(res.status);
     form.reset(); status.className='ok'; status.textContent='Thanks! I got your message and will reach out soon to set up your free call.';
-  } catch { status.className='err'; status.textContent='Something went wrong. Please try again, or message me on Facebook.'; }
+  } catch (err) { status.className='err'; status.textContent='Something went wrong. Please try again, or message me on Facebook. (error ' + (err.message || 'network') + ')'; }
   btn.disabled = false; btn.textContent = 'Send my message';
 });
 </script>
