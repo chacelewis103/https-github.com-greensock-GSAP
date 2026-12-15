@@ -3,7 +3,8 @@
     "impeccable@impeccable": true,
     "claudex-loop@claudex-loop": true,
     "last30days@last30days-skill": true,
-    "hyperframes@hyperframes": true
+    "hyperframes@hyperframes": true,
+    "marketing-skills@marketingskills": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -28,6 +29,12 @@
       "source": {
         "source": "github",
         "repo": "heygen-com/hyperframes"
+      }
+    },
+    "marketingskills": {
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills"
       }
     }
   }
