@@ -1,0 +1,7 @@
+{
+  "source": {"kind": "uploaded-file", "description": "Promotional TikTok by @pluggzycom, 'How to connect FACEBOOK to Claude'", "duration_s": 46.5, "resolution": "576x1024"},
+  "method": "Hand-written analysis of 1 fps keyframes plus close-ups; vts-extract was not available in this environment (provenance check hosts and speech models blocked)",
+  "transcript": "none",
+  "verification": "unverified: GUI and login steps, not executable in a sandbox",
+  "created": "2026-12-15"
+}
