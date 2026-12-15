@@ -176,7 +176,8 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:15px;color
   <p class="muted">Send the basics and I'll reach out to set up a free 10-minute call, usually within a day.</p>
   <p class="muted" style="margin-top:14px">Students under 18: please have a parent or guardian fill this out or know that you're reaching out.</p>
  </div>
- <form id="inquiry" novalidate>
+ <form id="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+  <input type="hidden" name="form-name" value="inquiry">
   <div><label for="name">Parent or guardian name</label><input id="name" name="name" autocomplete="name" required></div>
   <div><label for="contactinfo">Phone or email</label><input id="contactinfo" name="contact" autocomplete="email" required></div>
   <div><label for="grade">Student's grade</label>
@@ -197,13 +198,8 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:15px;color
 <footer><div class="wrap">© <span id="yr"></span> Canal Fulton STEM Tutoring · Serving Canal Fulton and western Stark County, Ohio</div></footer>
 
 <script>
-/* ===== Connect the form to Google Forms =====
-   1. Paste the Google Form's "formResponse" URL into FORM_URL.
-   2. Paste each question's entry ID (from the form's "Get pre-filled link") below.
-   Until FORM_URL is set, the form shows a message instead of sending. */
-const FORM_URL = "";
-const ENTRY = { name:"", contact:"", grade:"", subject:"", town:"", where:"", message:"" };
-
+/* Messages go to Netlify Forms (Netlify dashboard → Forms → "inquiry"),
+   and Netlify emails each one to the address set under Forms → Notifications. */
 document.getElementById('yr').textContent = new Date().getFullYear();
 const form = document.getElementById('inquiry'), status = document.getElementById('status');
 form.addEventListener('submit', async e => {
@@ -214,12 +210,11 @@ form.addEventListener('submit', async e => {
   if (missing.length) { status.className='err'; status.textContent='Please fill in the highlighted fields.';
     missing.forEach(el => el.style.borderColor='var(--brick)'); missing[0].focus(); return; }
   form.querySelectorAll('[required]').forEach(el => el.style.borderColor='');
-  if (!FORM_URL) { status.className='err'; status.textContent='The form isn’t connected yet. Please message me on Facebook for now.'; return; }
-  const data = new FormData();
-  for (const [k, id] of Object.entries(ENTRY)) if (id) data.append(id, form.elements[k].value.trim());
   const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
-    await fetch(FORM_URL, { method:'POST', mode:'no-cors', body:data });   // Google Forms doesn't return a readable reply; no error means it went through
+    const res = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+                                   body:new URLSearchParams(new FormData(form)).toString() });
+    if (!res.ok) throw new Error(res.status);
     form.reset(); status.className='ok'; status.textContent='Thanks! I got your message and will reach out soon to set up your free call.';
   } catch { status.className='err'; status.textContent='Something went wrong. Please try again, or message me on Facebook.'; }
   btn.disabled = false; btn.textContent = 'Send my message';

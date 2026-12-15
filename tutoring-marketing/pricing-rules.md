@@ -1,6 +1,7 @@
 # Tutoring quote rules
 
-Claude reads new inquiries from the Google Sheet and suggests a price using these rules.
+Website messages go to Netlify Forms, which emails each one to the tutor's Gmail.
+Claude reads those emails (subject: "Form submission from inquiry") and suggests a price using these rules.
 The tutor makes the final call and confirms it on the free 10-minute consultation.
 Change any number here and both of us use the new one from then on.
 

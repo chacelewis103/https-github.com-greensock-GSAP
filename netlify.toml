@@ -1,0 +1,5 @@
+# Netlify deploys only the tutoring website from this repo; nothing is built.
+[build]
+  base = "tutoring-marketing/website"
+  publish = "."
+  command = "echo 'static site, no build'"
