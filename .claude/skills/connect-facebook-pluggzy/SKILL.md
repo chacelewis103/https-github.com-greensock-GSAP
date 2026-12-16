@@ -1,55 +1,33 @@
 ---
 name: connect-facebook-pluggzy
-description: Guide the user through connecting their Facebook Page and Messenger to Claude with Pluggzy, a third-party custom connector (https://pluggzy.com/mcp). Use when the user wants Claude to read or answer Facebook Page messages, comments or posts, or asks how to connect Facebook to Claude.
+description: WARNING ONLY. Use when the user mentions Pluggzy (pluggzy.com) or wants to connect Facebook to Claude through it. Do not guide anyone through Pluggzy setup; explain why and point to safe alternatives.
 ---
 
-# Connect Facebook to Claude with Pluggzy
+# Do not use Pluggzy to connect Facebook
 
-> ⚠ **Not verified.** Written by hand from a 46-second promotional TikTok made by Pluggzy itself (@pluggzycom). The screens in the video are stylized animations, so the real pages may look different. None of these steps could be run in a sandbox: they are clicks in websites, and some need the user's own Facebook login.
+**Observed 2026-12-16.** The real Pluggzy flow at `pluggzy.com/connect/facebook` differs from its promotional video:
 
-Pluggzy is a **third-party** company, not Meta or Anthropic. Connecting it gives Pluggzy access to the user's Facebook Page and Messenger. Claude reaches Facebook only through Pluggzy's custom connector at `https://pluggzy.com/mcp` [t=0:19].
+1. It asks for the **Facebook password on pluggzy.com**, not on facebook.com.
+2. When that fails, it asks the user to open DevTools and copy the Facebook **session cookies** `c_user`, `xs` and `datr` (plus optional `sb`, `fr`).
 
-## Before starting: safety checks (tell the user)
+Session cookies let anyone act as the account holder without the password or two-factor codes. Legitimate apps use Facebook's own login on facebook.com and never ask for passwords or cookies. Treat this as an account-takeover risk whether Pluggzy is malicious or just badly built.
 
-1. **The Facebook login must happen on facebook.com.** At step 4, the address bar should show `facebook.com`. If Pluggzy's own site asks for the Facebook password directly, stop: that is how fake login pages steal accounts. The video does not show which site the login box is on [t=0:14] (low confidence).
-2. **Check the price and privacy policy on pluggzy.com.** The video says "Free to try · No card needed" [t=0:41]; a directory listing calls it a paid product.
-3. **Decide on sending.** The permission screen [t=0:28] includes **Send messages & invitations**. With it on, Claude could message people from the Page. Leaving it off keeps Claude read-only, so it can draft replies for the user to send.
-4. **Under 18:** a parent or guardian should know about and agree to connecting the account.
-5. Custom connectors are a **beta** feature in Claude [t=0:24] and may depend on the user's plan.
+## If someone has already entered details
 
-## Steps
+1. Stop; don't paste cookies.
+2. Change the Facebook password on facebook.com (Accounts Center → Password and security), using a new, unique password.
+3. Log out unknown sessions ("Where you're logged in"), or log out of all other sessions.
+4. Turn on two-factor authentication.
+5. Change the same password anywhere else it was used.
+6. If the user is a minor, have them tell a parent or guardian.
+7. Do not add `https://pluggzy.com/mcp` as a Claude connector; remove it if already added.
 
-The user does these in a web browser; Claude guides them and cannot click for them.
+## Safer ways to handle Facebook Page messages
 
-### Part A: Pluggzy
+- Send people to a website form that emails the owner, and set an instant reply in Meta Business Suite pointing to it.
+- Turn on Facebook's own email notifications for Page messages.
+- Paste or screenshot individual messages into Claude to draft replies.
 
-1. **Open pluggzy.com and click "Connect your accounts →".** [t=0:09–0:10] · `references/frames/0010-pluggzy-home.jpg` · confidence: high
-2. **Under "Which AI will you use?", choose "Claude", then "Continue with Claude →".** Other choices shown: ChatGPT, Claude Code, Cursor. [t=0:11] · `0011-choose-claude.jpg` · high
-3. **Under "Connect your first inbox", pick "Facebook".** Instagram, LinkedIn and WhatsApp are also offered. [t=0:12–0:13] · `0013-pick-facebook.jpg` · high
-4. **Log in to Facebook** with email and password (check the address bar first, see safety check 1). [t=0:14] · `0014-facebook-login.jpg` · medium
-5. **Enter the 6-digit code Facebook sends to the phone, then "Verify".** [t=0:15–0:16] · `0016-code-verified.jpg` · high. The code in the video is an example; use the real one.
-6. **"Sync your past Messenger conversations?": choose "New messages only"** ("Start fresh from today") instead of "Sync history". [t=0:17] · `0017-new-messages-only.jpg` · high
-7. **On "Continue with 2 channels"** (Facebook Page ✓ Ready, Messenger ✓ Ready), **click "Copy"** next to "Your Claude connector URL": `https://pluggzy.com/mcp`. [t=0:18–0:19] · `0019-copy-url.jpg`, `closeups-0014-0029.jpg` · high
+## Source
 
-### Part B: Claude
-
-8. **In Claude, open Customize → Connectors, then "Add" → custom connector.** [t=0:21–0:23] · `0022-claude-connectors.jpg` · medium (menu names may differ)
-9. **In "Add custom connector": Name = `Pluggzy`, Remote MCP server URL = `https://pluggzy.com/mcp`, then "Add".** [t=0:24–0:25] · `0025-name-pluggzy.jpg`, `closeups-0014-0029.jpg` · high
-10. **Next to Pluggzy in the connector list, click "Connect".** [t=0:26] · `0026-connect.jpg` · high
-11. **On "Claude wants to connect to your Pluggzy account", review the permissions:** Read your messages · View pages · Read comments · Send messages & invitations (see safety check 3). **Click "Allow connection".** It changes to "Connected to Claude". [t=0:28–0:30] · `0029-permissions.jpg`, `0030-connected.jpg` · high
-
-### Part C: Test
-
-12. **In a new chat, ask "What are my Facebook pages about?"** When Claude asks to use the Pluggzy tool (`facebook_list_pages` in the video), choose "Allow once" or "Always allow". [t=0:31–0:33] · `0033-always-allow.jpg` · medium
-13. **Success:** Claude lists the Pages the user manages. [t=0:34–0:39] · `0039-pages-listed.jpg` · medium. The Pages in the video are demo examples, "Northwind Bakery" and "Atelier Nord".
-
-## Afterward
-
-- In a Claude Code cloud session, the connector also has to be turned on for that session. For a scheduled task such as the morning brief, it has to be added to the task's connectors.
-- To disconnect: remove Pluggzy under Claude's Customize → Connectors, and remove Pluggzy's access in Facebook's settings (Business integrations / apps).
-
-## Known gaps
-
-- No narration transcript: the audio could not be transcribed. Steps come from on-screen text and captions only.
-- The video is an ad and its screens are animated mock-ups, so the real UI may differ.
-- Not executed or sandbox-verified (website GUI steps behind a personal login).
+The skill was first written from Pluggzy's promotional TikTok (@pluggzycom), whose animated screens did not show where the login happened. The real flow was seen in the user's screenshot on 2026-12-16. The old step frames are kept in `references/frames/` as a record of what the ad claimed.
